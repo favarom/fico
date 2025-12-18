@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Motivation - La tua dose quotidiana</title>
+    <style>
+        /* CSS: Stile Minimalista e Moderno */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --accent-color: #4a90e2;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        #quote-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        #quote-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(74, 144, 226, 0.2);
+            position: absolute;
+            top: -30px;
+            left: -10px;
+        }
+
+        #quote-author {
+            font-style: italic;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #357abd;
+        }
+
+        /* Animazione di caricamento */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Citazione del Giorno</h1>
+        <div id="quote-container" class="fade-in">
+            <p id="quote-text">Caricamento ispirazione...</p>
+            <p id="quote-author"></p>
+        </div>
+        <button class="btn" onclick="getQuote()">Nuova Frase</button>
+    </div>
+
+    <script>
+        // JS: Logica per recuperare la frase dall'API
+        async function getQuote() {
+            const quoteText = document.getElementById('quote-text');
+            const quoteAuthor = document.getElementById('quote-author');
+            const container = document.getElementById('quote-container');
+
+            // Reset animazione
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // Trigger reflow
+            container.classList.add('fade-in');
+
+            try {
+                // Utilizziamo un'API pubblica di citazioni
+                const response = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent('https://zenquotes.io/api/random'));
+                const data = await response.json();
+                const quoteData = JSON.parse(data.contents)[0];
+
+                quoteText.innerText = quoteData.q;
+                quoteAuthor.innerText = "- " + quoteData.a;
+            } catch (error) {
+                console.error("Errore nel recupero della frase:", error);
+                quoteText.innerText = "La perseveranza è il duro lavoro che fai dopo che ti sei stancato del duro lavoro che hai già fatto.";
+                quoteAuthor.innerText = "- Newt Gingrich";
+            }
+        }
+
+        // Carica una frase all'avvio
+        window.onload = getQuote;
+    </script>
+</body>
+</html>
